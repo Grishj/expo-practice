@@ -1,29 +1,59 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/useColorScheme';
-
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import "../global.css";
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <>
+      <StatusBar style="dark" />
+      <Tabs>
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: "Gifts",
+            tabBarLabel: "Gifts",
+
+            tabBarIcon: ({ size, color }) => (
+              <Ionicons name="gift" size={size} color={color} />
+            ),
+          }}
+        />
+
+        <Tabs.Screen
+          name="second"
+          options={{
+            title: "profile",
+            tabBarLabel: "Profile",
+// href:null,
+            tabBarIcon: ({ size, color }) => (
+              <Ionicons name="person" size={size} color={color} />
+            ),
+          }}
+        />
+
+        <Tabs.Screen
+          name="third"
+          options={{
+            title: "Filter",
+            tabBarLabel: "Filter",
+            tabBarIcon: ({ size, color }) => (
+              <Ionicons name="funnel" size={size} color={color} />
+            ),
+          }}
+        />
+
+        <Tabs.Screen
+          name="fourth"
+          options={{
+            title: "Create",
+            tabBarLabel: "Create",
+
+            tabBarIcon: ({ size, color }) => (
+              <Ionicons name="create" size={size} color={color} />
+            ),
+          }}
+        />
+      </Tabs>
+    </>
   );
 }
